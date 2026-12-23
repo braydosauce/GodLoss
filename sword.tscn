@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://by5emejin6wq0"]
+
+[ext_resource type="Script" uid="uid://71ffk2x1e7g8" path="res://sword.gd" id="1_74bdg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4ynd"]
+size = Vector2(79.01611, 18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r76a6"]
+
+[node name="Sword" type="Area2D" unique_id=713471472]
+script = ExtResource("1_74bdg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1195353274]
+position = Vector2(85.135345, -17.705791)
+rotation = -0.2737684
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_e4ynd")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1712942649]
+position = Vector2(85.21469, -17.957594)
+rotation = -0.27401668
+scale = Vector2(79.11013, 17.914396)
+mesh = SubResource("BoxMesh_r76a6")

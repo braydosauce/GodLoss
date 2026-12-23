@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://bcohs2oursbat"]
+
+[ext_resource type="Script" uid="uid://bhaf6baxt3lhs" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://by5emejin6wq0" path="res://sword.tscn" id="2_onrkg"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4flbx"]
+
+[sub_resource type="Animation" id="Animation_i3pqv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Facing/weapons pivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Facing/weapons pivot:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(55, 2.605)]
+}
+
+[sub_resource type="Animation" id="Animation_hqtel"]
+resource_name = "Swing"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Facing/weapons pivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15412284, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.2409291, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Facing/weapons pivot:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15412284, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(55, -6.085), Vector2(55, 10.604), Vector2(55, -6.085)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sweqy"]
+_data = {
+&"RESET": SubResource("Animation_i3pqv"),
+&"Swing": SubResource("Animation_hqtel")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=830041652]
+script = ExtResource("1_4flbx")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1269024902]
+position = Vector2(0, 1.1920929e-06)
+scale = Vector2(91.745, 68.809)
+mesh = SubResource("CapsuleMesh_sh265")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=948570488]
+scale = Vector2(4.605, 4.605)
+shape = SubResource("CapsuleShape2D_4flbx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1060179830]
+libraries/ = SubResource("AnimationLibrary_sweqy")
+
+[node name="Timer" type="Timer" parent="." unique_id=1636113691]
+wait_time = 0.3
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="." unique_id=2084092199]
+one_shot = true
+
+[node name="Facing" type="Node2D" parent="." unique_id=1423316068]
+
+[node name="weapons pivot" type="Marker2D" parent="Facing" unique_id=1016782951]
+position = Vector2(55, 2.605)
+
+[node name="Sword" parent="Facing/weapons pivot" unique_id=713471472 instance=ExtResource("2_onrkg")]
+position = Vector2(-49, 8)
+
+[node name="Timer3" type="Timer" parent="." unique_id=707926357]
+wait_time = 0.3
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]
+[connection signal="timeout" from="Timer3" to="." method="_on_timer_3_timeout"]

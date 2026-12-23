@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://5jnb17t1jf41"]
+
+[ext_resource type="PackedScene" uid="uid://bcohs2oursbat" path="res://player.tscn" id="1_0e48y"]
+[ext_resource type="PackedScene" uid="uid://yde6axg7kiv8" path="res://Floor.tscn" id="2_epypp"]
+
+[node name="Node2D" type="Node2D" unique_id=1409019225]
+
+[node name="Floor" parent="." unique_id=162681567 instance=ExtResource("2_epypp")]
+
+[node name="Player" parent="." unique_id=830041652 instance=ExtResource("1_0e48y")]
+position = Vector2(403, 793)
